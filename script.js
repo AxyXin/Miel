@@ -189,12 +189,12 @@ document.getElementById("toGallery").addEventListener("click", () => showPageByI
 
 // Slideshow
 const photos = [
-  "assets/miel-1.jpg",
-  "assets/miel-2.jpg",
-  "assets/miel-3.jpg",
-  "assets/miel-4.jpg",
-  "assets/miel-5.jpg",
-  "assets/miel-6.jpg"
+  "0a0f0d08-e31e-4a6f-b09c-46b7969d756a.jpg",
+  "585cf63a-2280-4436-845e-d26567ec73d7.jpg",
+  "6b253086-0890-4f9b-8335-9a87fa3759c0.jpg",
+  "78ef5025-94fe-47ca-bbf9-aad4db13da77.jpg",
+  "8e4b5704-64b9-4424-a6f0-636e36981b72.jpg",
+  "e6745dca-4cf0-4cc5-9e4f-7cfa1f0a6f13.jpg"
 ];
 function setPhoto(nextIndex) {
   photoIndex = (nextIndex + photos.length) % photos.length;

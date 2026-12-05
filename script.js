@@ -24,6 +24,7 @@ function showPage(index) {
   window.scrollTo({ top: 0, behavior: "smooth" });
   releaseHearts();
   if (page.id === "game") startGame();
+  if (page.id === "birthday") playMusic();
   if (page.id === "countdown") startCountdown();
   if (page.id === "poem") animatePoem();
   if (page.id !== "game") stopGame();
@@ -164,23 +165,28 @@ function stopGame() {
 document.getElementById("openSurprise").addEventListener("click", () => showPageById("birthday"));
 
 // Music
-async function toggleMusic() {
-  if (audio.paused) {
-    try {
-      await audio.play();
-      musicToggle.textContent = "Ⅱ";
-      musicToggle.setAttribute("aria-label", "Pause music");
-      musicStatus.textContent = "Playing";
-    } catch (error) {
-      musicStatus.textContent = "Song unavailable";
-      console.info("Add assets/birthday-music.mp3 to enable music.");
-    }
-  } else {
-    audio.pause();
+async function playMusic() {
+  try {
+    await audio.play();
+    musicToggle.textContent = "Ⅱ";
+    musicToggle.setAttribute("aria-label", "Pause music");
+    musicStatus.textContent = "Playing";
+  } catch (error) {
     musicToggle.textContent = "▶";
     musicToggle.setAttribute("aria-label", "Play music");
-    musicStatus.textContent = "Paused";
+    musicStatus.textContent = error.name === "NotAllowedError" ? "Tap to play" : "Song unavailable";
   }
+}
+
+async function toggleMusic() {
+  if (audio.paused) {
+    await playMusic();
+    return;
+  }
+  audio.pause();
+  musicToggle.textContent = "▶";
+  musicToggle.setAttribute("aria-label", "Play music");
+  musicStatus.textContent = "Paused";
 }
 musicToggle.addEventListener("click", toggleMusic);
 
@@ -342,7 +348,7 @@ function resetExperience() {
   audio.currentTime = 0;
   musicToggle.textContent = "▶";
   musicToggle.setAttribute("aria-label", "Play music");
-  musicStatus.textContent = "Add your song";
+  musicStatus.textContent = "Starts automatically";
   poemSkipped = false;
   flowersCollected = 0;
   photoIndex = 0;

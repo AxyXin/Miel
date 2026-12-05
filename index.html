@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8cfd8">
+  <title>A Birthday Surprise for Miel</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Italiana&family=Nunito:wght@400;600;700&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky-decor" aria-hidden="true">
+    <span class="cloud cloud-one"></span><span class="cloud cloud-two"></span>
+    <span class="cloud cloud-three"></span><span class="sparkles" id="sparkles"></span>
+  </div>
+
+  <main id="experience">
+    <section class="page active" id="invitation" data-page="1">
+      <div class="corner-florals" aria-hidden="true"></div>
+      <div class="invitation-wrap">
+        <p class="eyebrow">A special little surprise</p>
+        <h1>Well, well, well...<br>someone's birthday is coming up. <span>♡</span></h1>
+        <div class="envelope-stage" id="envelopeStage">
+          <div class="ribbon-decoration" aria-hidden="true"></div>
+          <div class="envelope">
+            <div class="letter-peek"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">M</div>
+          </div>
+        </div>
+        <p class="invitation-copy">But before you enter,<br>you have to unlock your little surprise.</p>
+        <button class="primary-button" id="openGame">Let's Play! ♡</button>
+      </div>
+    </section>
+
+    <section class="page" id="game" data-page="2">
+      <div class="game-header">
+        <p class="game-counter" id="gameCounter">Flowers collected: 0 / 10 ♡</p>
+        <p class="game-tip">Move the basket to catch the flowers</p>
+      </div>
+      <div class="game-field" id="gameField" aria-label="Flower catching game">
+        <div class="basket" id="basket" aria-label="Flower basket"><span></span></div>
+      </div>
+    </section>
+
+    <section class="page" id="unlock" data-page="3">
+      <div class="floral-bow" aria-hidden="true"><span></span><span></span></div>
+      <div class="unlock-card">
+        <div class="little-flower">✿</div>
+        <h2>Yay! You did it! ♡</h2>
+        <p>Your surprise is waiting for you.</p>
+        <button class="primary-button" id="openSurprise">Open My Surprise ♡</button>
+      </div>
+    </section>
+
+    <section class="page" id="birthday" data-page="4">
+      <div class="music-player" id="musicPlayer">
+        <button id="musicToggle" aria-label="Play music" title="Play or pause music">▶</button>
+        <div><strong>For Miel</strong><small id="musicStatus">Add your song</small></div>
+      </div>
+      <audio id="birthdayMusic" preload="metadata" loop>
+        <source src="assets/birthday-music.mp3" type="audio/mpeg">
+      </audio>
+      <div class="birthday-content">
+        <p class="eyebrow">For the loveliest birthday girl</p>
+        <h2>Happiest Birthday, Syelly! ♡</h2>
+        <p>A little something for someone<br>who deserves all the pretty things in this world.</p>
+        <button class="text-button" id="toBouquet">A little gift awaits <span>♡</span></button>
+      </div>
+      <div class="castle" aria-hidden="true"><div class="tower left"></div><div class="tower right"></div><div class="castle-body"></div></div>
+    </section>
+
+    <section class="page" id="bouquet" data-page="5">
+      <div class="bouquet-content">
+        <div class="bouquet" aria-label="Illustrated flower bouquet">
+          <svg class="bouquet-art" viewBox="0 0 420 500" role="img" aria-label="Pink and cream flower bouquet">
+            <defs>
+              <linearGradient id="pinkTulip" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#efbcc8"/>
+                <stop offset="1" stop-color="#d98aa2"/>
+              </linearGradient>
+              <linearGradient id="deepTulip" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#dfa0b2"/>
+                <stop offset="1" stop-color="#bd718d"/>
+              </linearGradient>
+              <linearGradient id="wrapPink" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff3ed"/>
+                <stop offset=".55" stop-color="#f4cbd1"/>
+                <stop offset="1" stop-color="#df9daf"/>
+              </linearGradient>
+              <filter id="flowerShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#9e6676" flood-opacity=".14"/>
+              </filter>
+            </defs>
+
+            <g class="bouquet-leaves" fill="#91a985" stroke="#7d996e" stroke-width="2">
+              <path d="M210 390 C150 340 125 285 112 220 C148 235 171 285 210 390Z"/>
+              <path d="M210 390 C265 330 292 270 309 205 C326 250 291 334 210 390Z"/>
+              <path d="M202 390 C175 330 130 315 82 292 C125 278 164 321 202 390Z"/>
+              <path d="M218 390 C250 330 303 310 344 278 C322 318 274 358 218 390Z"/>
+              <ellipse cx="155" cy="285" rx="18" ry="52" transform="rotate(-58 155 285)"/>
+              <ellipse cx="268" cy="275" rx="18" ry="52" transform="rotate(53 268 275)"/>
+              <ellipse cx="116" cy="346" rx="15" ry="45" transform="rotate(-42 116 346)"/>
+              <ellipse cx="305" cy="342" rx="15" ry="45" transform="rotate(42 305 342)"/>
+            </g>
+
+            <g class="bouquet-stems" fill="none" stroke="#78936d" stroke-width="7" stroke-linecap="round">
+              <path d="M210 392 C188 330 152 260 130 145"/>
+              <path d="M210 392 C210 315 210 218 210 95"/>
+              <path d="M210 392 C232 325 262 245 290 135"/>
+              <path d="M205 390 C170 330 118 300 78 230"/>
+              <path d="M215 390 C248 330 306 292 344 215"/>
+              <path d="M208 392 C195 330 174 290 165 205"/>
+              <path d="M212 392 C226 330 248 288 260 205"/>
+            </g>
+
+            <g filter="url(#flowerShadow)">
+              <g class="tulip-bunch left" transform="translate(110 102) rotate(-12)">
+                <path d="M22 118 C5 80 8 40 22 0 C35 32 49 17 56 0 C68 31 83 46 78 84 C73 112 51 126 22 118Z" fill="url(#pinkTulip)"/>
+                <path d="M22 118 C28 71 38 48 56 0 C50 55 59 93 78 84" fill="none" stroke="#f7d6de" stroke-width="3"/>
+              </g>
+              <g class="tulip-bunch center" transform="translate(182 58)">
+                <path d="M28 125 C10 86 12 38 28 0 C43 35 55 20 66 0 C76 38 94 57 84 91 C76 119 55 128 28 125Z" fill="url(#deepTulip)"/>
+                <path d="M28 125 C36 72 49 43 66 0 C60 58 68 100 84 91" fill="none" stroke="#edbdc8" stroke-width="3"/>
+              </g>
+              <g class="tulip-bunch right" transform="translate(270 102) rotate(12)">
+                <path d="M18 118 C2 78 7 38 22 0 C35 31 47 18 54 1 C66 34 79 48 74 83 C69 112 48 126 18 118Z" fill="url(#pinkTulip)"/>
+                <path d="M18 118 C27 70 38 48 54 1 C48 55 57 92 74 83" fill="none" stroke="#f7d6de" stroke-width="3"/>
+              </g>
+
+              <g class="rose rose-left" transform="translate(62 188)">
+                <circle cx="38" cy="38" r="38" fill="#d895a6"/>
+                <path d="M38 10 C58 5 72 22 65 42 C58 62 34 69 18 54 C2 40 11 17 38 10Z" fill="#eca9b7"/>
+                <path d="M37 21 C52 17 61 29 54 43 C47 57 29 58 20 47 C12 36 21 24 37 21Z" fill="#f2bdc7"/>
+                <path d="M38 31 C47 28 53 34 50 42 C46 50 34 52 28 45 C24 39 30 33 38 31Z" fill="#d98ca1"/>
+              </g>
+              <g class="rose rose-right" transform="translate(300 182)">
+                <circle cx="38" cy="38" r="38" fill="#d895a6"/>
+                <path d="M38 10 C58 5 72 22 65 42 C58 62 34 69 18 54 C2 40 11 17 38 10Z" fill="#eca9b7"/>
+                <path d="M37 21 C52 17 61 29 54 43 C47 57 29 58 20 47 C12 36 21 24 37 21Z" fill="#f2bdc7"/>
+                <path d="M38 31 C47 28 53 34 50 42 C46 50 34 52 28 45 C24 39 30 33 38 31Z" fill="#d98ca1"/>
+              </g>
+              <g class="white-rose" transform="translate(170 152)">
+                <circle cx="40" cy="40" r="40" fill="#fffaf1"/>
+                <path d="M40 11 C62 5 75 25 66 48 C56 69 28 70 15 51 C4 35 17 14 40 11Z" fill="#fdf4ea"/>
+                <path d="M40 23 C54 18 65 29 58 44 C51 58 31 59 23 47 C15 36 27 26 40 23Z" fill="#fff9f0" stroke="#eadfd2" stroke-width="2"/>
+              </g>
+
+              <g class="daisy-bunch" fill="#fffdf7" stroke="#eadfd2" stroke-width="1">
+                <g transform="translate(42 270)"><g fill="#fffdf7"><ellipse cx="24" cy="8" rx="9" ry="20"/><ellipse cx="24" cy="40" rx="9" ry="20"/><ellipse cx="8" cy="24" rx="20" ry="9"/><ellipse cx="40" cy="24" rx="20" ry="9"/><ellipse cx="12" cy="12" rx="9" ry="16" transform="rotate(-45 12 12)"/><ellipse cx="36" cy="36" rx="9" ry="16" transform="rotate(-45 36 36)"/></g><circle cx="24" cy="24" r="10" fill="#f1c96f"/></g>
+                <g transform="translate(330 260)"><g fill="#fffdf7"><ellipse cx="24" cy="8" rx="9" ry="20"/><ellipse cx="24" cy="40" rx="9" ry="20"/><ellipse cx="8" cy="24" rx="20" ry="9"/><ellipse cx="40" cy="24" rx="20" ry="9"/><ellipse cx="12" cy="12" rx="9" ry="16" transform="rotate(-45 12 12)"/><ellipse cx="36" cy="36" rx="9" ry="16" transform="rotate(-45 36 36)"/></g><circle cx="24" cy="24" r="10" fill="#f1c96f"/></g>
+                <g transform="translate(145 238) scale(.72)"><g fill="#fffdf7"><ellipse cx="24" cy="8" rx="9" ry="20"/><ellipse cx="24" cy="40" rx="9" ry="20"/><ellipse cx="8" cy="24" rx="20" ry="9"/><ellipse cx="40" cy="24" rx="20" ry="9"/></g><circle cx="24" cy="24" r="10" fill="#f1c96f"/></g>
+              </g>
+            </g>
+
+            <g class="bouquet-wrapping">
+              <path d="M95 315 C130 336 168 346 210 346 C252 346 290 336 325 315 L285 470 L135 470Z" fill="url(#wrapPink)" stroke="#dfacb5" stroke-width="3"/>
+              <path d="M95 315 C142 352 181 365 210 365 C239 365 278 352 325 315" fill="none" stroke="#fff7ef" stroke-width="8" opacity=".9"/>
+              <path d="M135 470 C161 430 183 392 210 346 C237 392 259 430 285 470Z" fill="#fff1e8" opacity=".38"/>
+            </g>
+
+            <g class="bouquet-ribbon-svg" transform="translate(210 405)">
+              <ellipse cx="0" cy="8" rx="52" ry="18" fill="#c87891"/>
+              <path d="M-48 5 C-88 -8 -105 18 -94 42 C-66 39 -46 29 -22 16Z" fill="#df9caf"/>
+              <path d="M48 5 C88 -8 105 18 94 42 C66 39 46 29 22 16Z" fill="#df9caf"/>
+              <circle cx="0" cy="10" r="15" fill="#bd7189"/>
+              <path d="M-10 20 L-22 78 L0 61 L22 78 L10 20Z" fill="#d88da3"/>
+              <text x="0" y="14" text-anchor="middle" fill="#fff" font-size="18" font-family="serif">♡</text>
+            </g>
+          </svg>
+        </div>
+        <p>Flowers for the girl who<br>makes the world a little prettier. ♡</p>
+        <button class="text-button" id="toGallery">See your little memories <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="gallery" data-page="6">
+      <h2 class="section-title">YOU <span>♡</span></h2>
+      <div class="gallery-wrap">
+        <button class="gallery-arrow previous" id="previousPhoto" aria-label="Previous photo">‹</button>
+        <div class="polaroid-shell">
+          <span class="photo-tape"></span>
+          <div class="polaroid" id="polaroid">
+            <img id="galleryImage" src="assets/miel-1.jpg" alt="A photograph of Miel">
+            <p>miel ♡</p>
+          </div>
+        </div>
+        <button class="gallery-arrow next" id="nextPhoto" aria-label="Next photo">›</button>
+      </div>
+      <p class="photo-counter" id="photoCounter">1 / 6</p>
+      <button class="text-button" id="toCountdown">Something special is coming <span>→</span></button>
+    </section>
+
+    <section class="page" id="countdown" data-page="7">
+      <div class="countdown-copy">
+        <p>Wait... there's still something waiting for you.</p>
+        <h2>Your special moment in...</h2>
+      </div>
+      <div class="countdown-flower" id="countdownFlower">
+        <span class="countdown-bow">♡</span>
+        <strong id="countdownNumber">3</strong>
+      </div>
+    </section>
+
+    <section class="page" id="candles" data-page="8">
+      <h2>Make a wish, birthday girl! ♡</h2>
+      <p>Close your eyes, take a deep breath,<br>and blow your candles.</p>
+      <div class="cake-wrap">
+        <div class="cake">
+          <div class="candles" id="candlesContainer">
+            <i class="candle"><b></b></i><i class="candle"><b></b></i><i class="candle"><b></b></i><i class="candle"><b></b></i><i class="candle"><b></b></i>
+          </div>
+          <div class="cake-top"></div><div class="cake-layer"></div><div class="cake-base"></div><div class="cake-stand"></div>
+        </div>
+      </div>
+      <button class="primary-button" id="blowCandles">Blow the Candles ♡</button>
+    </section>
+
+    <section class="page" id="poem" data-page="9">
+      <div class="poem-actions">
+        <button class="small-button" id="skipPoem">Skip Animation</button>
+      </div>
+      <article class="letter">
+        <span class="letter-ribbon" aria-hidden="true"></span>
+        <h2>dearest miel,</h2>
+        <div class="poem-lines" id="poemLines">
+          <p>My dearest friend, my favorite soul,<br>The one I turn to when life takes its toll.<br>My confidant, my comfort, my go-to place,<br>A heart so kind, a warm embrace.</p>
+          <p>I'm sorry I wasn't there when you needed me,<br>For all the times I failed to see.<br>But I hope you know, wherever you are,<br>You'll always be my dearest, no matter how far.</p>
+          <p>Through every laugh and every tear,<br>I hope you know I'll always be here.<br>And even when life pulls us apart,<br>You'll always have a home in my heart.</p>
+        </div>
+        <p class="letter-sign">With love, pau♡</p>
+        <button class="text-button" id="toFinal">Read one last wish <span>♡</span></button>
+      </article>
+    </section>
+
+    <section class="page" id="final" data-page="10">
+      <div class="final-florals" aria-hidden="true"></div>
+      <div class="final-content">
+        <p class="eyebrow">And now...</p>
+        <h2>That's all for now, birthday girl.</h2>
+        <p>I hope this new chapter brings you<br>softer days, happier moments,<br>unexpected blessings, and all the beautiful<br>things you've been wishing for.</p>
+        <div class="final-actions">
+          <button class="primary-button" id="replaySurprise">Replay My Surprise ♡</button>
+          <button class="secondary-button" id="visitAgain">Visit Again ♡</button>
+        </div>
+        <p class="final-sign">Happy Birthday, once again. ♡</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
